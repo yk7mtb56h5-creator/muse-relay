@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>チャットへ移動中…</title>
+<style>
+  body { font-family: sans-serif; text-align: center; padding: 3rem 1rem; color: #444; }
+  a { display: inline-block; margin-top: 1rem; padding: .8rem 1.4rem; border-radius: 999px; background: #f3e5d8; color: #5b4636; text-decoration: none; }
+</style>
+</head>
+<body>
+<p>チャットへ移動しています…</p>
+<p id="fallback" hidden>自動で開かない場合は、下のボタンを押してください。</p>
+<script>
+  (function () {
+    var t = new URLSearchParams(location.search).get('t') || '';
+    var uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    if (!uuid.test(t)) {
+      document.body.innerHTML = '<p>行き先が指定されていません。</p>';
+      return;
+    }
+    var dest = 'hatch://thread/' + t;
+    var link = document.createElement('a');
+    link.href = dest;
+    link.textContent = 'チャットを開く';
+    document.body.appendChild(link);
+    setTimeout(function () { document.getElementById('fallback').hidden = false; }, 1200);
+    setTimeout(function () { location.href = dest; }, 300);
+  })();
+</script>
+</body>
+</html>
